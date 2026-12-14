@@ -9,7 +9,7 @@ window.MAXI = {
   ],
   modules: [
     {id:'geo',name:'Géographie',title:'On part où ?',color:'#ffcf52',icon:'globe',count:3,notes:'Certains ont fait le tour du monde. D’autres ont un abonnement Google Maps. Voyons ce que ça donne.'},
-    {id:'pop',name:'Pop Culture',title:'Vous avez la réf ?',color:'#ff80c6',icon:'pop',count:null,notes:'À l’oral : introduire la manche sans dévoiler les questions.'},
+    {id:'pop',name:'Pop Culture',title:'Vous avez la réf ?',color:'#ff80c6',icon:'pop',media:{src:'https://media1.tenor.com/m/b_UWxaejm5kAAAAd/captain-america-i-understood-that-reference.gif',localSrc:'private/captain-america-reference.gif',alt:'Captain America — I understood that reference',source:'https://tenor.com/view/captain-america-i-understood-that-reference-chris-evans-the-avengers-gif-9964680'},count:null,notes:'À l’oral : introduire la manche sans dévoiler les questions.'},
     {id:'science',name:'Science',title:'C’est pas sorcier.',color:'#86e9ea',icon:'science',count:null,notes:'Introduire le module.'},
     {id:'business',name:'Business Plan',title:'On a un deal ?',color:'#ffb571',icon:'business',count:null,notes:'Présenter le business plan. Mécanique à définir.'},
     {id:'secret',name:'Surprises',title:'La production a ses secrets.',color:'#d6a4ff',icon:'secret',count:null,notes:'Modules surprises à construire.'}

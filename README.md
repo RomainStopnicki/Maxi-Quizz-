@@ -4,7 +4,7 @@ Une expérience de jeu télévisé interactive à animer entre amis. Un plateau,
 
 ## Démarrer
 
-Le projet est complet : HTML, CSS, JavaScript et sept GIF animés originaux. Aucun paquet npm, serveur applicatif ni connexion Internet nécessaires pour jouer.
+Le projet est complet : HTML, CSS, JavaScript et sept GIF animés originaux. Aucun paquet npm, serveur applicatif ni connexion Internet nécessaires pour jouer (les GIF de réaction externes ont un visuel de secours hors ligne).
 
 ```sh
 git clone https://github.com/RomainStopnicki/Maxi-Quizz-.git
@@ -52,3 +52,7 @@ Lire [AGENTS.md](AGENTS.md), puis [le conducteur](docs/CONDUCTEUR.md) et [le gui
 Le dépôt est public : ne pas y publier les réponses réelles, les numéros de téléphone, les prénoms des invités ou les références visuelles de tiers sans droits. Les contenus privés ne sont pas encore chargés par le moteur : créer et tester ce mécanisme avant d'ajouter les véritables questions.
 
 Aucune licence de réutilisation n'est accordée à ce stade.
+
+## GIF de réaction
+
+La manche Pop Culture affiche le GIF Captain America « I understood that reference », référencé depuis [Tenor](https://tenor.com/view/captain-america-i-understood-that-reference-chris-evans-the-avengers-gif-9964680). Aucun fichier Marvel n'est redistribué dans le dépôt. Le moteur accepte un objet `media` sur chaque module dans `content.js` (`src`, `localSrc`, `alt`, `source`). Si le GIF n'est pas accessible, l'illustration originale s'affiche. Pour un usage hors ligne, placer une copie obtenue de manière autorisée dans `private/captain-america-reference.gif` (ignorée par Git).
