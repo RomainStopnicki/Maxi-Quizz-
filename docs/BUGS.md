@@ -18,3 +18,9 @@ Ce registre ne contient aucun contenu éditorial privé. Ajouter chaque anomalie
 - Précharger les médias avant le prime ; contrôler leur rendu réel, puis tester hors ligne.
 - Vérifier l'absence de réponse dans les indices, les textes alternatifs affichés et les visuels de secours.
 - Ne jamais publier les vraies questions, les réponses, ni les médias tiers privés.
+
+## Recette V4 privée
+
+- Programme à quatre manches et 27 écrans, navigation entre sous-étapes et récapitulatif : test Chromium injecté, aucune erreur JavaScript observée sur les nouveaux écrans testés.
+- Conservation du bloc de médias et du réglage de masque lors de la mise à jour : test avec fichier témoin réussi. Le téléchargement des nouveaux visuels reste à valider sur le Mac ; la VM renvoie toujours une erreur DNS.
+- Les contenus éditoriaux et les médias tiers restent hors du dépôt public.
