@@ -1,0 +1,18 @@
+# Journal des bugs et recette
+
+Ce registre ne contient aucun contenu éditorial privé. Ajouter chaque anomalie avec reproduction, état, correctif et test.
+
+| ID | Anomalie | État | Reproduction / validation |
+| --- | --- | --- | --- |
+| MQ-001 | Flèche gauche revenait à la slide précédente en réinitialisant ses révélations, au lieu de revenir à l'étape visible précédente. | Corrigé dans le moteur public et testé sur la démo privée | Avancer dans une question à sous-étapes, revenir avec ←, franchir la frontière entre deux questions, vérifier le retour à l'étape déjà visitée. Même comportement via le bouton précédent. Les scores ne sont pas annulés par la navigation. |
+| MQ-002 | GIF et photos externes non chargés dans la VM. | Ouvert pour les vrais médias ; import local validé sur la démo privée | Le téléchargement échoue au niveau DNS dans le conteneur ; une référence trouvée sur le Web ne garantit pas la disponibilité des octets. Démo privée : sources alternatives, import local et export HTML autonome testés avec fichiers témoins. Vérifier les véritables médias dans Chrome sur Mac. |
+| MQ-003 | Un indice visuel peut afficher la réponse (sous-titres ou texte sur un emballage). | Masquage prévu dans la démo privée ; recette visuelle à faire | Valider chaque image réelle et toutes les images du GIF, y compris après retour arrière. Ne pas considérer le recadrage comme vérifié tant que les originaux ne sont pas chargés. |
+
+## Règles de recette
+
+- Tester les étapes de révélation dans les deux sens, y compris à la frontière entre questions et modules.
+- Ne pas réinitialiser les points lors d'un simple retour arrière.
+- Tester l'accès direct à un écran via la régie et le retour aux étapes déjà visitées.
+- Précharger les médias avant le prime ; contrôler leur rendu réel, puis tester hors ligne.
+- Vérifier l'absence de réponse dans les indices, les textes alternatifs affichés et les visuels de secours.
+- Ne jamais publier les vraies questions, les réponses, ni les médias tiers privés.
