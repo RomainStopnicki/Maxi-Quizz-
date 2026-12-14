@@ -4,7 +4,7 @@ Une expérience de jeu télévisé interactive à animer entre amis. Un plateau,
 
 ## Démarrer
 
-La V1 d'origine est un site HTML/CSS/JavaScript sans dépendance npm, conçu pour fonctionner hors ligne. Pour ouvrir le projet complet, récupérer les fichiers de l'archive V1 (voir [migration](docs/MIGRATION.md)), puis ouvrir `index.html` dans Chrome ou Safari. Pour travailler dans Codex, ouvrir le dossier cloné comme projet local.
+Le projet est complet : HTML, CSS, JavaScript et sept GIF animés originaux. Aucun paquet npm, serveur applicatif ni connexion Internet nécessaires pour jouer.
 
 ```sh
 git clone https://github.com/RomainStopnicki/Maxi-Quizz-.git
@@ -12,13 +12,13 @@ cd Maxi-Quizz-
 python3 -m http.server 8000
 ```
 
-Ouvrir http://localhost:8000 une fois les fichiers de l'application importés.
+Ouvrir http://localhost:8000 dans Chrome ou Safari. On peut aussi ouvrir directement `index.html`. Dans Codex, ouvrir le dossier cloné comme projet local.
 
 ## Régie
 
 | Touche | Fonction |
 | --- | --- |
-| ← / → | Navigation |
+| ← / → | Navigation / action suivante |
 | Espace | Révélation ou écran suivant |
 | R | Régie : conducteur, notes, points, gagnant SMS |
 | F | Plein écran |
@@ -27,24 +27,28 @@ Ouvrir http://localhost:8000 une fois les fichiers de l'application importés.
 
 Points et gagnant SMS conservés localement dans le navigateur. Réinitialiser avant la soirée. La régie V1 partage l'écran du plateau : masquer la projection avant de l'ouvrir. SMS reçus et dépouillés manuellement, sans serveur.
 
-## Architecture de la V1
+## Architecture
 
 - `content.js` : conducteur, équipes, modules, questions, notes et paramètres SMS.
 - `app.js` : moteur de présentation, navigation, régie et finale.
 - `style.css` : DA, mise en page 16:9 et animations.
 - `index.html` : point d'entrée.
-- `assets/` : sept GIF animés originaux.
+- `assets/` : sept GIF animés originaux (960 × 540, 24 images chacun).
 - `AGENTS.md` : consignes permanentes pour Codex.
 - `docs/` : documentation, conducteur et procédure de contribution.
+- `scripts/make_assets.py` : générateur reproductible des GIF (optionnel).
+- `.github/workflows/assets.yml` : génération automatisée des GIF.
 
 ## État du projet
 
 Le conducteur initial compte 24 écrans. Trois gabarits de questions de géographie sont prêts ; les autres volumes, questions, lots et règles définitives restent à construire. Les trois publicités arrivent pendant les manches 1 et 4 puis avant la finale. Le résultat SMS précède le classement général.
 
-Le dépôt est public : ne pas y publier les réponses réelles, les numéros de téléphone, les prénoms des invités ou les références visuelles de tiers sans droits. La migration des fichiers de l'archive est détaillée dans [docs/MIGRATION.md](docs/MIGRATION.md).
+La migration de la V1 est terminée : les quatre fichiers applicatifs et les sept GIF ont été vérifiés à l'identique par comparaison des empreintes Git de l'archive d'origine. Les références visuelles de tiers restent hors du dépôt.
 
 ## Travailler ensemble
 
 Lire [AGENTS.md](AGENTS.md), puis [le conducteur](docs/CONDUCTEUR.md) et [le guide de contribution](docs/CONTRIBUTION.md). Romain et Antoine peuvent travailler sur des branches dédiées, avec une pull request par évolution. Aucun framework à introduire par défaut.
 
-Le code est partagé publiquement pour collaboration ; aucune licence de réutilisation n'est accordée à ce stade.
+Le dépôt est public : ne pas y publier les réponses réelles, les numéros de téléphone, les prénoms des invités ou les références visuelles de tiers sans droits. Les contenus privés ne sont pas encore chargés par le moteur : créer et tester ce mécanisme avant d'ajouter les véritables questions.
+
+Aucune licence de réutilisation n'est accordée à ce stade.
