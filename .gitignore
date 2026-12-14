@@ -10,3 +10,5 @@ private/
 .DS_Store
 node_modules/
 *.log
+.venv/
+__pycache__/
