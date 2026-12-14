@@ -1,0 +1,43 @@
+name: Build original Maxi Quizz assets
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/make_assets.py
+      - requirements-assets.txt
+      - .github/workflows/assets.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-assets.txt
+      - run: python scripts/make_assets.py
+      - name: Validate animations
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          files = sorted(Path('assets').glob('*.gif'))
+          assert len(files) == 7
+          for p in files:
+              with Image.open(p) as im:
+                  assert im.size == (960, 540) and im.n_frames == 24
+          PY
+      - name: Publish generated assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          if ! git diff --cached --quiet; then
+            git commit -m "Build: restore seven original animated backgrounds"
+            git push
+          fi
