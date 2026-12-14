@@ -8,6 +8,8 @@ Ce registre ne contient aucun contenu éditorial privé. Ajouter chaque anomalie
 | MQ-002 | GIF et photos externes non chargés dans la VM. | Ouvert pour les vrais médias ; import local validé sur la démo privée | Le téléchargement échoue au niveau DNS dans le conteneur ; une référence trouvée sur le Web ne garantit pas la disponibilité des octets. Les trois sources prioritaires ont été vérifiées en HTTP 200 depuis un navigateur cloud distinct. Un script local privé télécharge les fichiers, contrôle leurs signatures binaires et les intègre au HTML autonome ; test avec fichiers témoins réussi. Exécution réseau sur Mac et cadrage des médias réels à vérifier. |
 | MQ-003 | Un indice visuel peut afficher la réponse (sous-titres ou texte sur un emballage). | Masquage prévu dans la démo privée ; recette visuelle à faire | Valider chaque image réelle et toutes les images du GIF, y compris après retour arrière. Ne pas considérer le recadrage comme vérifié tant que les originaux ne sont pas chargés. |
 
+| MQ-004 | Recadrage d'un GIF trop agressif : une partie de la scène utile disparaît. | Correctif testé sur la V3 privée avec média témoin ; cadrage réel à confirmer | Afficher le ratio natif, masquer uniquement la zone des sous-titres avec un bandeau réglable de 0 à 35 %, conserver le réglage à l'export. Vérifier les frames du GIF réel avant projection. |
+
 ## Règles de recette
 
 - Tester les étapes de révélation dans les deux sens, y compris à la frontière entre questions et modules.
